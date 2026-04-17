@@ -1,0 +1,151 @@
+# Crypto Futures Strategy Configuration - COMPREHENSIVE
+
+# Universe Settings
+universe:
+  top_n: 20    # Top 20 crypto futures by volume
+  min_volume_usd: 5000000  # $5M daily volume minimum
+  min_listing_days: 60
+  rebalance_frequency: daily
+  major_assets: ["BTC", "ETH", "SOL", "XRP"]
+
+# Data Settings
+data:
+  exchange: binance
+  timeframes:
+    - 1h       # Primary timeframe for signals
+    - 4h       # Regime detection and swing trading
+  lookback_days: 180   # 6 months of historical data
+  order_book_levels: 20
+
+# Signal Parameters
+signals:
+  momentum:
+    tsmom_lookbacks: [15, 60, 240, 480, 1440]  # 15m to 1d
+    xsmom_lookbacks: [240, 1440, 4320, 10080]  # 4h to 7d
+    ema_fast: 8
+    ema_slow: 21
+    macd_signal: 9
+    adx_period: 14
+    adx_threshold: 25
+  
+  mean_reversion:
+    rsi_period: 14
+    rsi_overbought: 70
+    rsi_oversold: 30
+    bollinger_period: 20
+    bollinger_std: 2.0
+    funding_threshold: 0.0005  # 0.05%
+    z_score_period: 20
+    z_score_threshold: 2.0
+  
+  volatility:
+    atr_period: 14
+    vol_short: 5
+    vol_long: 20
+    vol_ratio_threshold: 1.5
+    breakout_threshold: 1.5
+    garch_order: [1, 1]
+  
+  order_flow:
+    voi_lookbacks: [5, 15, 30, 60]  # in minutes
+    book_decay: 0.3
+    vpin_bucket_size: 50000  # USD
+    cvd_period: 20
+  
+  cross_asset:
+    btc_beta_lookback: 60    # 60 periods
+    sector_momentum: true
+    correlation_lookback: 30
+    pca_components: 5
+
+# Regime Detection
+regime:
+  n_states: 4
+  lookback_days: 120
+  update_frequency: 4h
+  min_state_duration: 6  # hours
+  transition_smoothing: 0.7
+  features:
+    - volatility
+    - trend_strength
+    - correlation
+    - volume_profile
+  states:
+    - trending_bullish
+    - trending_bearish
+    - mean_reverting
+    - high_volatility
+
+# Portfolio Optimization
+portfolio:
+  risk_aversion: 2.5
+  max_leverage: 2.0
+  max_position: 0.08
+  max_position_major: 0.15
+  max_sector_exposure: 0.35
+  max_turnover: 1.5
+  rebalance_interval: 1h
+  min_weight: 0.01
+  weight_smoothing: 0.3
+
+# Risk Management
+risk:
+  max_drawdown: 0.15
+  daily_var_limit: 0.04
+  weekly_var_limit: 0.10
+  stop_loss_atr_mult: 2.0
+  stop_loss_min: 0.015
+  stop_loss_max: 0.08
+  trailing_stop: 0.025
+  trailing_activation: 0.015
+  max_holding_hours: 72
+  liquidation_buffer: 0.30
+  max_correlation_exposure: 0.60
+  kelly_fraction: 0.25
+  drawdown_reduction_start: 0.08
+  drawdown_reduction_full: 0.12
+
+# Execution
+execution:
+  slippage_bps: 3
+  maker_fee_bps: 2
+  taker_fee_bps: 4
+  market_impact_eta: 0.08
+  order_type: maker_preferred
+  max_market_impact: 0.002
+
+# Backtest Settings
+backtest:
+  initial_capital: 100000
+  train_days: 45     # 45-day training window
+  test_days: 15      # 15-day test window
+  embargo_hours: 24
+  n_folds: 3
+  walk_forward_anchored: false
+  min_trades_per_fold: 20
+
+# Training Settings
+training:
+  ic_window: 90
+  decay_lambda: 0.97
+  shrinkage_target: single_factor
+  regime_retrain_days: 14
+  signal_combination: ic_weighted
+  regularization: 0.01
+  cross_validation_folds: 5
+
+# Reporting
+reporting:
+  generate_plots: true
+  save_trades: true
+  save_signals: true
+  metrics:
+    - sharpe_ratio
+    - sortino_ratio
+    - calmar_ratio
+    - max_drawdown
+    - win_rate
+    - profit_factor
+    - avg_trade_pnl
+    - trade_duration
+    - exposure_time

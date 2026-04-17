@@ -1,0 +1,64 @@
+# ============================================================
+# BYBIT AUTO TRADING CONFIGURATION
+# ============================================================
+# For Bybit Demo Account (not testnet)
+# Demo uses real market data with virtual funds
+# ============================================================
+
+# API Credentials (REQUIRED - Get from Bybit)
+# Go to: https://www.bybit.com/app/user/api-management
+# Create API key with:
+#   - Read/Write permissions
+#   - Derivatives trading enabled
+#   - IP restriction recommended for security
+api:
+  api_key: "${BYBIT_API_KEY}"        # Inject via environment variable; never commit real keys
+  api_secret: "${BYBIT_API_SECRET}"  # Inject via environment variable; never commit real keys
+  demo: true         # true = Demo account, false = Live account
+
+# Trading Symbols
+# Use Bybit USDT Perpetual symbols (e.g., BTCUSDT, ETHUSDT)
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - XRPUSDT
+  - DOGEUSDT
+
+# Timeframes
+# Bybit intervals: 1, 3, 5, 15, 30, 60, 120, 240, 360, 720, D, W, M
+timeframes:
+  - "5"      # 5 minutes
+  - "15"     # 15 minutes
+signal_timeframe: "5"  # Primary timeframe for signals
+
+# Strategy Settings
+strategy:
+  interval_seconds: 120     # Run strategy every 120 seconds (was 60) - less frequent
+  min_confidence: 0.72      # Minimum confidence to trade - RAISED significantly
+  min_data_points: 100      # Minimum candles needed
+
+# Risk Management
+risk:
+  risk_per_trade: 0.005     # 0.5% risk per trade (was 1%) - more conservative
+  max_position_pct: 0.10    # 10% max position size (was 15%)
+  max_drawdown: 0.08        # 8% max drawdown (was 10%) - stricter
+  leverage: 5               # Reduced leverage (was 10)
+
+# Stop Loss / Take Profit
+stops:
+  stop_loss_pct: 0.015      # 1.5% stop loss (was 2%) - tighter
+  take_profit_pct: 0.03     # 3% take profit (was 4%) - more realistic
+  trailing_stop: true       # Enable trailing stop
+
+# State Persistence
+state:
+  save_file: "bot_state.json"
+  log_trades: true
+  log_signals: true
+
+# Advanced Settings (usually no need to change)
+advanced:
+  sync_interval: 5          # Position sync interval (seconds)
+  max_retries: 3            # Order retry attempts
+  retry_delay: 1.0          # Delay between retries (seconds)
